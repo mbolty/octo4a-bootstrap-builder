@@ -5,7 +5,9 @@ set -eu
 
 # alpine packages required to install octoprint
 readonly O4A_PKGS='alpine-keys apk-tools gcc python3 py3-pip py3-netifaces libffi-dev python3-dev rust cargo musl-dev curl git linux-headers dropbear p7zip bash unzip ffmpeg ttyd'
-readonly ALPINE_BRANCH='3.20'
+# Alpine 3.20 is end-of-life; 3.24 remains supported and provides current
+# Python/Rust toolchains needed by OctoPrint 2.x dependencies.
+readonly ALPINE_BRANCH='3.24'
 
 case "$ARCH" in
 "aarch64")
