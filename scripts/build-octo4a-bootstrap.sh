@@ -3,10 +3,10 @@
 
 set -eu
 
-# alpine packages required to install octoprint
-readonly O4A_PKGS='alpine-keys apk-tools gcc python3 py3-pip py3-netifaces libffi-dev python3-dev rust cargo musl-dev curl git linux-headers dropbear p7zip bash unzip ffmpeg ttyd'
-# Alpine 3.20 is end-of-life; 3.24 remains supported and provides current
-# Python/Rust toolchains needed by OctoPrint 2.x dependencies.
+# Alpine packages required to install OctoPrint. lxml builds from source on
+# some architectures, so include both libxml2 and libxslt headers/libraries.
+readonly O4A_PKGS='alpine-keys apk-tools gcc python3 py3-pip py3-netifaces libffi-dev libxml2-dev libxslt-dev python3-dev rust cargo musl-dev curl git linux-headers dropbear p7zip bash unzip ffmpeg ttyd'
+# Alpine 3.20 is end-of-life; 3.24 provides current Python/Rust toolchains.
 readonly ALPINE_BRANCH='3.24'
 
 case "$ARCH" in
