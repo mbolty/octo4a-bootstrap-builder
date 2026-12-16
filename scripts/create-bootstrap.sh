@@ -24,9 +24,11 @@ export BUILD_DIR="$PWD/build"
 rm -rf build/
 mkdir build/
 
-# Download octoprint release
+# Download OctoPrint's published source archive. The release asset is lowercase.
 echo "Downloading OctoPrint release $OCTOPRINT_VERSION"
-curl -o build/octoprint.tar.gz -L https://github.com/OctoPrint/OctoPrint/releases/download/$OCTOPRINT_VERSION/OctoPrint-$OCTOPRINT_VERSION.tar.gz
+curl --fail --show-error --location --retry 3 \
+    -o build/octoprint.tar.gz \
+    "https://github.com/OctoPrint/OctoPrint/releases/download/$OCTOPRINT_VERSION/octoprint-$OCTOPRINT_VERSION.tar.gz"
 
 # Unpack octoprint, move to a dir easily accessible from the chroot
 tar -xzf build/octoprint.tar.gz -C build/
@@ -36,12 +38,12 @@ OCTOPRINT_UPPERCASE_DIR="build/OctoPrint-$OCTOPRINT_VERSION"
 
 if [ -d "$OCTOPRINT_LOWERCASE_DIR" ]; then
     echo "Lowercase octoprint dir detected, moving"
-    mv $OCTOPRINT_LOWERCASE_DIR build/octoprint
+    mv "$OCTOPRINT_LOWERCASE_DIR" build/octoprint
 fi
 
 if [ -d "$OCTOPRINT_UPPERCASE_DIR" ]; then
     echo "Uppercase octoprint dir detected, moving"
-    mv $OCTOPRINT_UPPERCASE_DIR build/octoprint
+    mv "$OCTOPRINT_UPPERCASE_DIR" build/octoprint
 fi
 
 BUILD_PRE5=false
